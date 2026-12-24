@@ -1,0 +1,476 @@
+/* AUTO UH Assist – návrh rafadev (koncept „Kolik to váží?“) */
+:root{
+  --ink:#1A1A18; --red:#E3000F; --red2:#B8000C; --red3:#8F0009;
+  --paper:#F4F3F0; --line:#DAD8D2; --asfalt:#22231F; --asfalt2:#2D2E29;
+  --muted:#5D5C57; --white:#fff;
+  --w:1320px; --pad:clamp(20px,4vw,56px);
+  --hd:78px;
+  --f:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hd) + 16px)}
+body{margin:0;font-family:var(--f);font-size:17px;line-height:1.62;color:var(--ink);background:#fff;font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.04;letter-spacing:-.025em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px}
+.skip:focus{left:8px}
+.in{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+
+/* ——— typografie ——— */
+.nadt{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+.nadt--b{color:#fff}
+.h2{font-size:clamp(34px,4.6vw,66px)}
+.h3{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.02em}
+.lead{font-size:clamp(18px,1.45vw,21px);line-height:1.55;color:var(--muted);max-width:40em}
+.txt p+p{margin-top:1em}
+.txt{max-width:38em}
+.ztucni{font-weight:600;color:var(--ink)}
+
+/* ——— tlačítka ——— */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:3px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn--red{background:var(--red);color:#fff}
+.btn--red:hover{background:var(--red2)}
+.btn--ink{background:var(--ink);color:#fff}
+.btn--ink:hover{background:#000}
+.btn--line{border-color:rgba(255,255,255,.7);color:#fff}
+.btn--line:hover{background:#fff;color:var(--ink)}
+.btn--lineink{border-color:var(--ink);color:var(--ink)}
+.btn--lineink:hover{background:var(--ink);color:#fff}
+.btn--white{background:#fff;color:var(--red)}
+.btn--white:hover{background:var(--ink);color:#fff}
+.btn b{font-weight:800;letter-spacing:.01em}
+.sipka{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}
+.sipka::after{content:"→";transition:transform .2s}
+.sipka:hover::after{transform:translateX(4px)}
+
+/* ——— hlavička ——— */
+.hd{position:fixed;inset:0 0 auto;z-index:50;background:#fff;height:var(--hd);transition:box-shadow .25s}
+.hd.je-dole{box-shadow:0 1px 0 var(--line),0 8px 30px rgba(26,26,24,.07)}
+.hd__in{max-width:1440px;margin:0 auto;height:100%;display:flex;align-items:center;gap:28px;padding:0 var(--pad)}
+.hd__logo{flex:none;display:block}
+.hd__logo img{width:205px;height:auto}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav__a{font-size:15px;font-weight:600;text-decoration:none;padding:10px 12px;border-radius:2px;position:relative}
+.nav__a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav__a:hover::after,.nav__a[aria-current]::after{transform:scaleX(1)}
+.hd__tel{flex:none;display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:16px;height:48px;padding:0 18px;border-radius:3px;letter-spacing:.01em}
+.hd__tel:hover{background:var(--red2)}
+.hd__tel-k{font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.hd__menu{display:none}
+main{padding-top:var(--hd)}
+.uvod main,.ma-hero main{padding-top:0}
+
+/* ——— hero úvodu ——— */
+.hero{position:relative;min-height:max(640px,100svh);max-height:1040px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--asfalt)}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,24,0) 50%,rgba(26,26,24,.38) 70%,rgba(26,26,24,.86) 100%)}
+.hero__in{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad) clamp(28px,4.4vh,52px)}
+.hero__nadt{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.hero__nadt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(227,0,15,.28);animation:maj 1.6s ease-in-out infinite}
+@keyframes maj{50%{box-shadow:0 0 0 9px rgba(227,0,15,0)}}
+.hero__h1{font-size:clamp(50px,8.6vw,132px);line-height:.95;letter-spacing:-.04em}
+.hero__spod{display:flex;align-items:flex-end;justify-content:space-between;gap:32px 48px;margin-top:22px;flex-wrap:wrap}
+.hero__lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:31em;color:rgba(255,255,255,.92)}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ——— pojišťovny (úvod 2) ——— */
+.poj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:520px}
+.poj__foto{position:relative;min-height:420px}
+.poj__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poj__txt{padding:clamp(48px,6vw,80px) var(--pad);display:flex;flex-direction:column;justify-content:center;max-width:720px}
+.poj__veta{font-size:clamp(28px,3vw,44px);font-weight:600;line-height:1.16;letter-spacing:-.02em}
+.poj__veta b{font-weight:800;color:var(--red)}
+.poj__seznam{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px}
+.poj__seznam li{font-size:14px;font-weight:600;border:1.5px solid var(--line);padding:8px 14px;border-radius:2px}
+.poj__pozn{margin-top:26px;color:var(--muted);font-size:16px;max-width:34em}
+
+/* ——— tunážní pravítko ——— */
+.osa{--n:6;position:relative}
+.osa__tridy{display:grid;grid-template-columns:repeat(var(--n),1fr);border-top:2px solid currentColor}
+.osa__t{position:relative;appearance:none;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:22px 10px 12px 0;min-height:44px}
+.osa__t::before{content:"";position:absolute;left:0;top:-2px;width:2px;height:22px;background:currentColor}
+.osa__t::after{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 10%);opacity:.45}
+.osa__t:last-child{padding-right:0}
+.osa__k{display:block;font-size:13px;font-weight:600;opacity:.75;letter-spacing:.02em}
+.osa__v{display:block;font-size:clamp(17px,1.5vw,22px);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.osa__t[aria-checked="true"]{background:linear-gradient(currentColor,currentColor) 0 0/100% 7px no-repeat}
+.osa__t[aria-checked="true"] .osa__k{opacity:1}
+.osa__t:hover .osa__k{opacity:1}
+/* statické pravítko na podstránkách */
+.osa--mini .osa__t{cursor:default;padding:14px 4px 0 0}
+.osa--mini .osa__k{font-size:12px}
+.osa--mini .osa__t.je{background:linear-gradient(var(--red),var(--red)) 0 0/100% 7px no-repeat}
+.osa--mini .osa__t.je .osa__k{color:var(--red);opacity:1;font-weight:800}
+
+/* ——— kalkulačka (podpis) ——— */
+.kalk{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr)}
+.kalk__in{padding:clamp(56px,6vw,84px) var(--pad);max-width:1180px;margin:0 auto;width:100%}
+.kalk__h{font-size:clamp(46px,6.4vw,96px);line-height:.95;letter-spacing:-.04em}
+.kalk__p{margin-top:18px;font-size:18px;max-width:34em;color:rgba(255,255,255,.9)}
+.kalk__osa{margin-top:36px}
+.kalk__km{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:center}
+.kalk__km label{font-weight:600;font-size:15px;grid-column:1/-1}
+.kalk__rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+.kalk__rng::-webkit-slider-runnable-track{height:4px;background:rgba(255,255,255,.4);border-radius:2px}
+.kalk__rng::-moz-range-track{height:4px;background:rgba(255,255,255,.4);border-radius:2px}
+.kalk__rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;margin-top:-12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.kalk__rng::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}
+.kalk__num{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid #fff;width:150px}
+.kalk__num input{width:100%;background:none;border:0;color:#fff;font:800 34px/1.1 var(--f);padding:4px 0;-moz-appearance:textfield}
+.kalk__num input::-webkit-inner-spin-button,.kalk__num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.kalk__num span{font-weight:600}
+.kalk__vysl{margin-top:32px;padding-top:22px;border-top:2px solid rgba(255,255,255,.45);display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+.kalk__cena{font-size:clamp(46px,5.6vw,84px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.kalk__cena small{font-size:.3em;font-weight:600;letter-spacing:0;margin-left:10px;opacity:.9}
+.kalk__rozpis{font-size:15px;color:rgba(255,255,255,.88);margin-top:8px}
+.kalk__pozn{margin-top:22px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.85);max-width:46em}
+.kalk__foto{position:relative;min-height:420px}
+.kalk__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ——— služby (úvod 4) ——— */
+.sluzby{padding:clamp(64px,7vw,104px) 0 clamp(48px,5vw,72px)}
+.sluzby__hlava{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;margin-bottom:44px}
+.sluzby__hlava .lead{max-width:30em}
+.mozaika{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.dlazdice{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none;background:var(--asfalt);min-height:330px;border-radius:2px}
+.dlazdice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.dlazdice::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,24,0) 40%,rgba(26,26,24,.82) 100%)}
+.dlazdice:hover img{transform:scale(1.04)}
+.dlazdice__t{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:26px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.dlazdice__h{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.025em}
+.dlazdice__p{margin-top:8px;font-size:15px;color:rgba(255,255,255,.88);max-width:28em}
+.dlazdice__od{flex:none;text-align:right;font-size:13px;font-weight:600;letter-spacing:.04em}
+.dlazdice__od b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.dlazdice--a{grid-column:span 7;min-height:470px}
+.dlazdice--b{grid-column:span 5;min-height:470px}
+.dlazdice--c{grid-column:span 5;min-height:360px}
+.dlazdice--d{grid-column:span 7;min-height:360px}
+
+/* ——— Tatra ——— */
+.tatra{position:relative;color:#fff;background:var(--asfalt);overflow:hidden}
+.tatra__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.tatra::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(26,26,24,.9) 0,rgba(26,26,24,.62) 45%,rgba(26,26,24,.1) 100%)}
+.tatra__in{position:relative;z-index:2;padding-top:clamp(72px,7vw,104px);padding-bottom:clamp(72px,7vw,104px)}
+.tatra__big{font-size:clamp(110px,15vw,216px);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--red)}
+.tatra__h{margin-top:26px;font-size:clamp(30px,3.4vw,50px);max-width:13em}
+.tatra__p{margin-top:20px;max-width:34em;font-size:18px;color:rgba(255,255,255,.88)}
+.tatra .sipka{margin-top:30px}
+
+/* ——— pobočky ——— */
+.pob{padding:clamp(64px,7vw,104px) 0}
+.pob__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:start}
+.pob__mesta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mesto{position:relative;display:block;aspect-ratio:4/3.2;overflow:hidden;color:#fff;text-decoration:none;border-radius:2px;background:var(--asfalt)}
+.mesto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mesto:hover img{transform:scale(1.04)}
+.mesto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,24,0) 50%,rgba(26,26,24,.75))}
+.mesto__n{position:absolute;z-index:2;left:20px;bottom:16px;right:20px;font-size:clamp(19px,1.7vw,24px);font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.mesto__n small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+.oblast{margin-top:34px;display:flex;flex-wrap:wrap;gap:6px 0;font-weight:600;font-size:16px}
+.oblast li:not(:last-child)::after{content:"·";margin:0 10px;color:var(--red)}
+.pob__dispecink{margin-top:38px;padding:26px 0 0;border-top:2px solid var(--ink)}
+.pob__dispecink p{font-size:15px;color:var(--muted)}
+.pob__dispecink a{display:inline-block;margin-top:6px;font-size:clamp(30px,3vw,42px);font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.pob__dispecink a:hover{color:var(--red)}
+
+/* ——— závěrečná výzva ——— */
+.vyzva{position:relative;background:var(--asfalt);color:#fff;overflow:hidden}
+.vyzva__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.vyzva::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,26,24,.85),rgba(26,26,24,.35))}
+.vyzva__in{position:relative;z-index:2;padding-top:clamp(64px,6vw,88px);padding-bottom:clamp(64px,6vw,88px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 60px;align-items:end}
+.vyzva__tel{display:block;font-size:clamp(46px,7vw,108px);font-weight:800;letter-spacing:-.04em;line-height:1;text-decoration:none;margin-top:12px}
+.vyzva__tel:hover{color:#ff8a8f}
+.vyzva__p{margin-top:16px;font-size:18px;color:rgba(255,255,255,.88);max-width:30em}
+.vyzva__cta{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+
+/* ——— patička ——— */
+.ft{background:var(--ink);color:rgba(255,255,255,.82);font-size:15px}
+.ft__in{max-width:var(--w);margin:0 auto;padding:68px var(--pad) 40px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+.ft__logo{width:230px;height:auto;margin-bottom:20px}
+.ft__claim{max-width:22em;margin-bottom:22px}
+.ft__tel{display:block;color:#fff;font-size:30px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.ft__tel:hover,.ft a:hover{color:#fff}
+.ft__mail{display:inline-block;margin:6px 0 14px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.ft__h{color:#fff;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.ft__nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ft__nav a{text-decoration:none;padding:6px 0}
+.ft__spodek{max-width:var(--w);margin:0 auto;padding:22px var(--pad) 34px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.6);display:grid;gap:8px}
+.ft__kredit{font-size:12px;color:rgba(255,255,255,.45)}
+
+/* ——— mobilní lišta Volat ——— */
+.volat{display:none}
+
+/* ——— podstránky: hero ——— */
+.phero{position:relative;min-height:min(78vh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--asfalt);overflow:hidden}
+.phero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,26,24,.62) 0%,rgba(26,26,24,.38) 45%,rgba(26,26,24,0) 75%),linear-gradient(180deg,rgba(26,26,24,.1) 25%,rgba(26,26,24,.82) 100%)}
+.phero__in{position:relative;z-index:2;width:100%;max-width:var(--w);margin:0 auto;padding:0 var(--pad) clamp(36px,5vw,64px)}
+.drobky{font-size:13px;font-weight:600;letter-spacing:.06em;margin-bottom:16px;color:rgba(255,255,255,.85)}
+.drobky a{text-decoration:none}
+.drobky a:hover{text-decoration:underline}
+.drobky span{margin:0 8px;color:var(--red)}
+.phero__h1{font-size:clamp(42px,6.6vw,100px);line-height:.96;letter-spacing:-.04em;max-width:12em}
+.phero__p{margin-top:20px;font-size:clamp(17px,1.4vw,20px);max-width:36em;color:rgba(255,255,255,.9)}
+.phero__cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* ——— podstránky: obecné bloky ——— */
+.blok{padding:clamp(72px,9vw,128px) 0}
+.blok--paper{background:var(--paper)}
+.blok--ink{background:var(--ink);color:#fff}
+.blok--ink .lead{color:rgba(255,255,255,.8)}
+.dvoj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.dvoj--stred{align-items:center}
+.hlava{max-width:820px;margin-bottom:clamp(40px,5vw,64px)}
+.hlava .lead{margin-top:20px}
+.foto{position:relative;overflow:hidden;border-radius:2px;background:var(--paper)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto--43{aspect-ratio:4/3}
+.foto--vys{aspect-ratio:4/5}
+.foto--sir{aspect-ratio:16/9}
+
+/* třída tunáže (odtahy) */
+.trida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;border-top:2px solid var(--ink);padding:44px 0 72px}
+.trida+.trida{margin-top:0}
+.trida__txt{padding-right:clamp(24px,5vw,80px)}
+.trida__c{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.12em;text-transform:uppercase}
+.trida__h{margin-top:12px;font-size:clamp(30px,3.4vw,50px);letter-spacing:-.03em}
+.trida__p{margin-top:18px;font-size:18px;color:var(--muted);max-width:32em}
+.trida__osa{margin-top:30px;max-width:520px}
+.trida__cena{margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px}
+.trida__cena b{font-size:24px;font-weight:800;letter-spacing:-.01em;display:block;color:var(--ink)}
+.trida__foto{aspect-ratio:3/2;overflow:hidden;border-radius:2px;background:var(--paper)}
+.trida__foto img{width:100%;height:100%;object-fit:cover}
+.trida--obr .trida__txt{order:2;padding-right:0;padding-left:clamp(24px,5vw,80px)}
+.trida--obr .trida__foto{order:1}
+
+/* seznam služeb (asistence) */
+.radky{border-top:2px solid var(--ink)}
+.radek{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.radek__c{font-size:14px;font-weight:800;color:var(--red)}
+.radek__h{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.15}
+.radek__p{color:var(--muted)}
+.blok--ink .radky{border-color:#fff}
+.blok--ink .radek{border-color:rgba(255,255,255,.18)}
+.blok--ink .radek__p{color:rgba(255,255,255,.78)}
+
+/* servisy skupiny */
+.znacky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:2px solid currentColor}
+.znacka{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.znacka__z{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.znacka__s{margin-top:4px;font-size:15px;color:rgba(255,255,255,.75)}
+
+/* velká čísla / fakta */
+.fakta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.fakt{padding:28px 28px 8px 0}
+.fakt+.fakt{padding-left:28px;border-left:1px solid var(--line)}
+.fakt__c{font-size:clamp(40px,4.6vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--red)}
+.fakt__t{margin-top:10px;font-size:16px;color:var(--muted);max-width:18em}
+
+/* vozový park */
+.vozy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.voz{padding:30px 30px 36px 0;border-bottom:1px solid var(--line)}
+.voz:not(:nth-child(3n+1)){padding-left:30px;border-left:1px solid var(--line)}
+.voz__z{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.voz__m{margin-top:10px;font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.08}
+.voz__p{margin-top:12px;font-size:15px;color:var(--muted)}
+
+/* galerie dvojice */
+.dvojfoto{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.dvojfoto .foto{aspect-ratio:auto;min-height:440px}
+.dvojfoto .foto img{position:absolute;inset:0}
+
+/* ceník */
+.zalozky{display:flex;gap:0;border-bottom:2px solid var(--ink);overflow-x:auto;scrollbar-width:none}
+.zalozky::-webkit-scrollbar{display:none}
+.zalozka{appearance:none;background:none;border:0;font:inherit;font-weight:800;font-size:clamp(16px,1.4vw,19px);padding:18px 26px;cursor:pointer;color:var(--muted);white-space:nowrap;position:relative;min-height:56px}
+.zalozka[aria-selected="true"]{color:var(--ink);background:var(--paper)}
+.zalozka[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:6px;background:var(--red)}
+.panel{padding-top:48px}
+.panel[hidden]{display:none}
+.cen{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);padding:40px 0;border-bottom:1px solid var(--line)}
+.cen:first-child{padding-top:0}
+.cen__h{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.02em}
+.cen__p{margin-top:12px;font-size:15px;color:var(--muted);max-width:26em}
+.cen__osa{margin-top:22px;max-width:380px}
+.tab{width:100%;border-collapse:collapse;font-size:16px}
+.tab th,.tab td{padding:15px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.tab tr:first-child th,.tab tr:first-child td{border-top:2px solid var(--ink)}
+.tab th{font-weight:500;padding-right:24px}
+.tab td{text-align:right;font-weight:800;white-space:nowrap;font-size:17px}
+.tab td small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.pravidla{margin-top:48px;padding:30px 34px;background:var(--paper);border-left:6px solid var(--red);font-size:15px;color:var(--muted);display:grid;gap:10px}
+.pravidla b{color:var(--ink)}
+
+/* pobočky – stránka */
+.pobocka{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;border-top:2px solid var(--ink)}
+.pobocka+.pobocka{margin-top:0}
+.pobocka__foto{position:relative;min-height:420px;overflow:hidden}
+.pobocka__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pobocka__txt{padding:clamp(32px,4vw,56px)}
+.pobocka__c{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pobocka__h{margin-top:10px;font-size:clamp(34px,3.8vw,56px);letter-spacing:-.035em}
+.pobocka__p{margin-top:16px;color:var(--muted);max-width:28em}
+.pobocka__k{margin-top:24px;display:grid;gap:4px;font-weight:600}
+.pobocka__k a{text-decoration:none}
+.pobocka__k a:hover{color:var(--red)}
+.pobocka--obr .pobocka__foto{order:2}
+.mapa{width:100%;height:440px;border:0;display:block;filter:grayscale(.35) contrast(1.05)}
+
+/* kontakt */
+.kontakt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.kontakt__tel{display:block;font-size:clamp(44px,5.2vw,78px);font-weight:800;letter-spacing:-.04em;line-height:1;text-decoration:none;margin-top:10px}
+.kontakt__tel:hover{color:var(--red)}
+.kontakt__radky{margin-top:34px;border-top:2px solid var(--ink)}
+.kontakt__radky div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.kontakt__radky dt{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kontakt__radky dd{margin:0;font-weight:600}
+.kontakt__radky a{text-decoration:none;border-bottom:1px solid var(--line)}
+.kroky{margin-top:40px;counter-reset:k;display:grid;gap:0}
+.kroky li{counter-increment:k;display:grid;grid-template-columns:48px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.kroky li::before{content:counter(k);font-weight:800;color:var(--red);font-size:20px;line-height:1.3}
+.form{background:var(--paper);padding:clamp(28px,4vw,52px);border-radius:2px}
+.form__h{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.03em}
+.form__p{margin-top:10px;color:var(--muted);font-size:15px}
+.pole{margin-top:20px;display:grid;gap:8px}
+.pole label{font-weight:600;font-size:15px}
+.pole input,.pole select,.pole textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1.5px solid #C9C6BF;border-radius:3px;padding:14px 16px;min-height:54px}
+.pole textarea{min-height:120px;resize:vertical}
+.pole input:focus,.pole select:focus,.pole textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(227,0,15,.18)}
+.pole--chyba input,.pole--chyba select,.pole--chyba textarea{border-color:var(--red)}
+.pole__chyba{display:none;color:var(--red2);font-size:14px;font-weight:600}
+.pole--chyba .pole__chyba{display:block}
+.form__2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form__odeslat{margin-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.form__odeslat button{cursor:pointer;font-family:inherit}
+.form__drobne{font-size:13px;color:var(--muted);max-width:26em}
+.form__hotovo{display:none;padding:28px 0 4px}
+.form.je-odeslano .form__hotovo{display:block}
+.form.je-odeslano .form__telo{display:none}
+.form__hotovo h3{font-size:30px;letter-spacing:-.025em}
+.form__hotovo p{margin-top:12px;color:var(--muted)}
+
+/* ——— mobil ——— */
+@media (max-width:1180px){
+  .nav__a{padding:10px 8px;font-size:14px}
+  .nav__a::after{left:8px;right:8px}
+  .hd__tel-k{display:none}
+  .hd__logo img{width:180px}
+}
+@media (max-width:1020px){
+  :root{--hd:68px}
+  .hd__logo img{width:172px}
+  .hd__tel{display:none}
+  .hd__menu{display:inline-flex;align-items:center;gap:10px;margin-left:auto;background:none;border:0;font:600 15px var(--f);color:var(--ink);height:48px;padding:0 4px;cursor:pointer}
+  .hd__menu-c{position:relative;width:24px;height:2px;background:currentColor;transition:background .2s}
+  .hd__menu-c::before,.hd__menu-c::after{content:"";position:absolute;left:0;width:24px;height:2px;background:currentColor;transition:transform .25s}
+  .hd__menu-c::before{top:-7px}.hd__menu-c::after{top:7px}
+  .hd__menu[aria-expanded="true"] .hd__menu-c{background:transparent}
+  .hd__menu[aria-expanded="true"] .hd__menu-c::before{transform:translateY(7px) rotate(45deg)}
+  .hd__menu[aria-expanded="true"] .hd__menu-c::after{transform:translateY(-7px) rotate(-45deg)}
+  .nav{position:fixed;inset:var(--hd) 0 0;background:#fff;flex-direction:column;gap:0;padding:12px var(--pad) 120px;margin:0;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s;overflow-y:auto}
+  .nav.je-otevrene{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+  .nav__a{font-size:26px;font-weight:800;letter-spacing:-.02em;padding:16px 0;border-bottom:1px solid var(--line)}
+  .nav__a::after{display:none}
+  .nav__a[aria-current]{color:var(--red)}
+  .volat{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;align-items:center;justify-content:center;gap:10px;height:58px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:4px;box-shadow:0 10px 30px rgba(26,26,24,.3);font-size:16px}
+  .volat b{font-weight:800}
+  .volat__tecka{width:9px;height:9px;border-radius:50%;background:#fff;animation:maj2 1.6s ease-in-out infinite}
+  @keyframes maj2{50%{opacity:.3}}
+  .ft{padding-bottom:84px}
+  .poj,.kalk{grid-template-columns:1fr}
+  .poj__foto{min-height:56vw}
+  .kalk__foto{min-height:62vw;order:-1}
+  .kalk__in{margin:0;max-width:none}
+  .mozaika{grid-template-columns:1fr 1fr}
+  .dlazdice--a,.dlazdice--b,.dlazdice--c,.dlazdice--d{grid-column:span 2;min-height:380px}
+  .pob__grid,.dvoj,.kontakt{grid-template-columns:1fr}
+  .vyzva__in{grid-template-columns:1fr}
+  .vyzva__cta{flex-direction:row;flex-wrap:wrap}
+  .ft__in{grid-template-columns:1fr 1fr}
+  .ft__a{grid-column:1/-1}
+  .trida,.trida--obr{grid-template-columns:1fr}
+  .trida__txt,.trida--obr .trida__txt{order:2;padding:28px 0 0}
+  .trida__foto,.trida--obr .trida__foto{order:1}
+  .trida{padding:28px 0 56px}
+  .vozy{grid-template-columns:1fr 1fr}
+  .voz,.voz:not(:nth-child(3n+1)){padding:24px 20px 28px 0;border-left:0}
+  .voz:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
+  .pobocka,.pobocka--obr{grid-template-columns:1fr}
+  .pobocka__foto,.pobocka--obr .pobocka__foto{order:1;min-height:60vw}
+  .pobocka__txt{order:2;padding:28px 0 48px}
+  .cen{grid-template-columns:1fr}
+  .dvojfoto{grid-template-columns:1fr}
+  .dvojfoto .foto{min-height:62vw}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{min-height:max(600px,100svh)}
+  .hero__img{object-position:42% 40%}
+  .hero::after{background:linear-gradient(180deg,rgba(26,26,24,0) 32%,rgba(26,26,24,.55) 58%,rgba(26,26,24,.92) 100%)}
+  .hero__in{padding-bottom:96px}
+  .hero__h1{font-size:clamp(46px,14vw,64px)}
+  .hero__cta .btn{flex:1 1 auto;justify-content:center}
+  .hero__nadt{font-size:11px;letter-spacing:.1em}
+  .poj__veta{font-size:26px}
+  .osa__tridy{grid-template-columns:repeat(3,1fr);row-gap:8px}
+  .osa--mini .osa__tridy{grid-template-columns:repeat(6,1fr)}
+  .osa--mini .osa__k{font-size:10px}
+  .kalk__h{font-size:46px}
+  .mozaika{grid-template-columns:1fr;gap:10px}
+  .dlazdice--a,.dlazdice--b,.dlazdice--c,.dlazdice--d{grid-column:auto;min-height:340px}
+  .dlazdice__t{flex-direction:column;align-items:flex-start;padding:22px}
+  .dlazdice__od{text-align:left}
+  .pob__mesta{gap:10px}
+  .mesto__n{left:14px;bottom:12px;font-size:17px}
+  .mesto__n small{font-size:10px}
+  .ft__in{grid-template-columns:1fr;padding-top:52px}
+  .phero{min-height:min(84svh,640px)}
+  .radek{grid-template-columns:44px 1fr;gap:6px 14px}
+  .radek__p{grid-column:2}
+  .fakta{grid-template-columns:1fr}
+  .fakt,.fakt+.fakt{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .znacky{grid-template-columns:1fr}
+  .vozy{grid-template-columns:1fr}
+  .voz,.voz:not(:nth-child(3n+1)),.voz:nth-child(2n){padding:22px 0;border-left:0}
+  .form__2{grid-template-columns:1fr}
+  .kontakt__radky div{grid-template-columns:1fr;gap:2px}
+  .tab th,.tab td{padding:13px 0;font-size:15px}
+  .tab td{font-size:15px}
+  .zalozka{padding:16px 16px;font-size:15px}
+  .mapa{height:340px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.phero--nizky{min-height:min(620px,72vh)}
+.kroky li>span{line-height:1.5}
+.osa--mini .osa__k{white-space:nowrap}
+
+/* galerie + administrace */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gal__p{margin:0;background:var(--paper);overflow:hidden}
+.gal__p img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.gal__p figcaption{padding:14px 16px 18px;display:grid;gap:4px}
+.gal__p figcaption span{color:var(--muted);font-size:15px}
+.form__chyba{margin-top:14px;color:var(--red);font-weight:600}
+.adm{max-width:860px}
+.adm__login,.adm__pridat{display:grid;gap:16px;margin-top:28px;max-width:520px}
+.adm__h{font-size:24px;letter-spacing:-.02em;margin:36px 0 8px}
+.adm__zprava{min-height:1.4em;color:var(--muted)}
+.adm__seznam{display:grid;gap:18px;margin:18px 0 30px}
+.adm__pol{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;align-items:start;padding-bottom:18px;border-bottom:1px solid rgba(0,0,0,.12)}
+.adm__pol img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.adm__pol input,.adm__pol textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid rgba(0,0,0,.25);margin-bottom:8px}
+.adm__tl{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.gal{grid-template-columns:1fr}.adm__pol{grid-template-columns:1fr}}
+.ft__skupina{display:flex;align-items:center;gap:14px;margin-top:22px;text-decoration:none;color:rgba(255,255,255,.7);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ft__skupina img{width:139px;height:auto;opacity:.95}
+.ft__skupina:hover img{opacity:1}

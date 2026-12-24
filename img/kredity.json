@@ -1,0 +1,100 @@
+{
+ "noc-dalnice.jpg": {
+  "creator": "Negative Space",
+  "src": "stocksnap",
+  "lic": "cc0",
+  "landing": "https://stocksnap.io/photo/highway-road-RG8KA41GN8",
+  "title": "Highway Road"
+ },
+ "soumrak.jpg": {
+  "creator": "Caio Resende",
+  "src": "stocksnap",
+  "lic": "cc0",
+  "landing": "https://stocksnap.io/photo/car-driving-B5SGRP8EU7",
+  "title": "Car Driving"
+ },
+ "kamion-okno.jpg": {
+  "creator": "Markus Spiske",
+  "src": "stocksnap",
+  "lic": "cc0",
+  "landing": "https://stocksnap.io/photo/highway-road-AOEI2XN99G",
+  "title": "Highway Road"
+ },
+ "noc-silnice.jpg": {
+  "creator": "Jamie Street",
+  "src": "stocksnap",
+  "lic": "cc0",
+  "landing": "https://stocksnap.io/photo/highway-road-P8YANJ5UA5",
+  "title": "Highway Road"
+ },
+ "nakladac.jpg": {
+  "creator": "Leeroy",
+  "src": "stocksnap",
+  "lic": "cc0",
+  "landing": "https://stocksnap.io/photo/construction-truck-63D716B513",
+  "title": "Construction Truck"
+ },
+ "kombajn.jpg": {
+  "creator": "Linh Nguyen",
+  "src": "stocksnap",
+  "lic": "cc0",
+  "landing": "https://stocksnap.io/photo/blue-sky-549C1EE2FA",
+  "title": "Blue Sky"
+ },
+ "bagr.jpg": {
+  "creator": "Matt Bango",
+  "src": "stocksnap",
+  "lic": "cc0",
+  "landing": "https://stocksnap.io/photo/construction-equipment-FXFBTLISCO",
+  "title": "Construction Equipment"
+ },
+ "obytnak.jpg": {
+  "creator": "Barnos",
+  "src": "wikimedia",
+  "lic": "by-sa",
+  "landing": "https://commons.wikimedia.org/w/index.php?curid=128126627",
+  "title": "Caravan-Camping Pärnu"
+ },
+ "karavan-tunel.jpg": {
+  "creator": "Candace McDaniel",
+  "src": "stocksnap",
+  "lic": "cc0",
+  "landing": "https://stocksnap.io/photo/van-auto-O1ERF4KZCS",
+  "title": "Van Auto"
+ },
+ "klice.jpg": {
+  "creator": "Negative Space",
+  "src": "stocksnap",
+  "lic": "cc0",
+  "landing": "https://stocksnap.io/photo/guy-man-F2QIF4C8DI",
+  "title": "Guy Man"
+ },
+ "mesto-uh.jpg": {
+  "creator": "Palickap",
+  "src": "wikimedia",
+  "lic": "by",
+  "landing": "https://commons.wikimedia.org/w/index.php?curid=15870957",
+  "title": "Uherské Hradiště, Prostřední 128"
+ },
+ "mesto-kyjov.jpg": {
+  "creator": "Radek Linner",
+  "src": "wikimedia",
+  "lic": "by-sa",
+  "landing": "https://commons.wikimedia.org/w/index.php?curid=19273497",
+  "title": "Kyjov radnice"
+ },
+ "mesto-otrokovice.jpg": {
+  "creator": "Palickap",
+  "src": "wikimedia",
+  "lic": "by-sa",
+  "landing": "https://commons.wikimedia.org/w/index.php?curid=98520698",
+  "title": "Otrokovice, Společenský dům (4)"
+ },
+ "mesto-ub.jpg": {
+  "creator": "Palickap",
+  "src": "wikimedia",
+  "lic": "by-sa",
+  "landing": "https://commons.wikimedia.org/w/index.php?curid=27309746",
+  "title": "Uherský Brod, dominikánský klášter, brána"
+ }
+}
